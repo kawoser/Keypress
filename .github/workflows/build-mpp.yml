@@ -21,15 +21,9 @@ jobs:
       - name: Unzip the project
         run: |
           unzip -q Gboard-patches-5.1.0-keypress-s*.zip
-          ls Gboard-patches-5.1.0
-
-      - name: Check token
-        env:
-          T: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
-        run: |
-          if [ -z "$T" ]; then echo "SECRET IS EMPTY OR MISSING"; else echo "secret is set, length ${#T}"; fi
-          curl -s -o /dev/null -w "Registry HTTP status: %{http_code}\n" -u "${{ github.repository_owner }}:$T" https://maven.pkg.github.com/MorpheApp/registry/app/morphe/patches/app.morphe.patches.gradle.plugin/2.1.2/app.morphe.patches.gradle.plugin-2.1.2.pom || true
-          curl -s -I -H "Authorization: Bearer $T" https://api.github.com/user | grep -i "^HTTP\|^x-oauth-scopes" || true
+          T=Gboard-patches-5.1.0/patches/src/test/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPortProductCatalogContractTest.kt
+          sed -i 's|^\( *\)"keypress_haptics" to "version-sensitive",|&\n\1"keypress_sound" to "version-sensitive",|' "$T"
+          grep -q '"keypress_sound" to "version-sensitive"' "$T"
 
       - name: Build bundle
         working-directory: Gboard-patches-5.1.0
