@@ -18,7 +18,13 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Unzip the project
+        run: |
+          unzip -q Gboard-patches-5.1.0-keypress-s*.zip
+          ls Gboard-patches-5.1.0
+
       - name: Build bundle
+        working-directory: Gboard-patches-5.1.0
         env:
           GITHUB_ACTOR: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
@@ -30,4 +36,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: patches-mpp
-          path: patches/build/libs/*.mpp
+          path: Gboard-patches-5.1.0/patches/build/libs/*.mpp
