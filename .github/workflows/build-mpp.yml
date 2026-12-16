@@ -22,8 +22,10 @@ jobs:
         run: |
           unzip -q Gboard-patches-5.1.0-keypress-s*.zip
           T=Gboard-patches-5.1.0/patches/src/test/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPortProductCatalogContractTest.kt
-          sed -i 's|^\( *\)"keypress_haptics" to "version-sensitive",|&\n\1"keypress_sound" to "version-sensitive",|' "$T"
+          grep -q '"keypress_sound" to "version-sensitive"' "$T" || sed -i 's|^\( *\)"keypress_haptics" to "version-sensitive",|&\n\1"keypress_sound" to "version-sensitive",|' "$T"
           grep -q '"keypress_sound" to "version-sensitive"' "$T"
+          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8" >> Gboard-patches-5.1.0/gradle.properties
+          echo "kotlin.daemon.jvmargs=-Xmx3g" >> Gboard-patches-5.1.0/gradle.properties
 
       - name: Build bundle
         working-directory: Gboard-patches-5.1.0
